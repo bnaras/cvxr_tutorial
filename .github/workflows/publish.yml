@@ -61,6 +61,7 @@ jobs:
           # "sparsediff")); CVXR pulls clarabel/osqp/scs/highs automatically. The
           # rest are the helper packages the chapters library(). pak resolves any
           # required system libraries (e.g. gfortran for Uno's rmumps dependency).
+          # RcppEigen (CVXR's LinkingTo) is for the source build of CVXR below.
           packages: |
             any::rmarkdown
             any::knitr
@@ -78,6 +79,19 @@ jobs:
             any::RColorBrewer
             any::MASS
             any::Matrix
+            any::RcppEigen
+
+      # TEMPORARY. P3M lags CRAN by a day or two after a CVXR release, so build
+      # the current CRAN CVXR from source on top of the P3M install. Restore
+      # .github/saved-workflows/publish.yml once P3M serves the release.
+      - name: Install current CRAN CVXR from source
+        shell: Rscript {0}
+        run: |
+          cran <- available.packages(repos = "https://cloud.r-project.org", type = "source")["CVXR", "Version"]
+          install.packages("CVXR", repos = "https://cloud.r-project.org", type = "source")
+          cat("CVXR installed:", format(packageVersion("CVXR")), " CRAN:", cran, "\n")
+          # install.packages() only warns on a failed build; never render a stale CVXR.
+          if (packageVersion("CVXR") != cran) stop("CVXR ", cran, " source install failed")
 
       - name: Render book (HTML)
         run: quarto render --to html
