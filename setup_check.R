@@ -34,11 +34,11 @@ if (!rv_ok) core_ok <- FALSE
 ## mismatch is usually harmless; it is shown so that if something misbehaves
 ## during the session you can see at a glance whether your versions differ
 ## from the author's and factor that in.
-REF <- c(CVXR = "1.9.3", clarabel = "0.11.3", osqp = "1.0.0", scs = "3.2.7",
-         highs = "1.14.0.2", ggplot2 = "4.0.3", RColorBrewer = "1.1.3",
-         tidyr = "1.3.2", nnls = "1.6", glmnet = "5.1", png = "0.1.9",
-         bench = "1.1.4", scip = "1.10.1.1", Uno = "2.7.4.1",
-         sparsediff = "0.6.1")
+REF <- c(CVXR = "1.9.4", clarabel = "0.11.3", osqp = "1.0.0", scs = "3.3.2",
+         highs = "1.15.1.2", ggplot2 = "4.0.3", RColorBrewer = "1.1.3",
+         tidyr = "1.3.2", nnls = "1.6", glmnet = "5.2", png = "0.1.9",
+         bench = "1.1.4", scip = "1.10.1.1", Uno = "2.9.3.1",
+         sparsediff = "0.10.0")
 
 hdr("Packages  (installed = you have | needed = minimum | used = built with)")
 cat(sprintf("  %-6s %-12s %-14s %-11s %s\n", "", "package", "installed", "needed", "used"))
@@ -55,7 +55,7 @@ check_pkg <- function(pkg, min = NULL) {
   ok
 }
 ## CVXR + the four solvers it imports (auto-installed with CVXR)
-core_ok <- check_pkg("CVXR",  "1.9.3") && core_ok   # ch.3 visualize(), ch.11 MIQP on SCIP
+core_ok <- check_pkg("CVXR",  "1.9.4") && core_ok   # ch.3 visualize(), ch.11 MIQP on SCIP; ch.14 needs sparsediff 0.10
 core_ok <- check_pkg("clarabel")       && core_ok
 core_ok <- check_pkg("osqp")           && core_ok
 core_ok <- check_pkg("scs")            && core_ok
@@ -68,7 +68,7 @@ for (h in c("ggplot2", "RColorBrewer", "tidyr", "nnls", "glmnet", "png", "bench"
 ## Extra solvers for chapters 11 and 14 (CRAN, in CVXR Enhances -> separate installs)
 extra_ok <- check_pkg("scip",       "1.10")  && extra_ok   # ch.11 MI-SOCP
 extra_ok <- check_pkg("Uno",        "2.7.4") && extra_ok   # ch.14 nonlinear (pulls rmumps); 2.7.4 carries the Windows MUMPS fix
-extra_ok <- check_pkg("sparsediff", "0.4.0") && extra_ok   # ch.14 autodiff
+extra_ok <- check_pkg("sparsediff", "0.10.0") && extra_ok  # ch.14 autodiff; CVXR 1.9.4 DNLP needs >= 0.10.0
 
 ## --- 3. Functional solve test: the four core solvers ---------------------
 ## Tiny LP: minimize sum(x) s.t. x >= 1, x in R^2  ->  optimal value 2.

@@ -4,7 +4,7 @@
      this short chapter shows how to plug in MOSEK (free for academics) for the cases
      where a commercial conic solver helps. The solve chunk is `eval: false` on purpose
      so the chapter renders without MOSEK installed. The captured output is genuine:
-     a 5x5 nearest-PSD SDP solved with CVXR 1.9.3 + MOSEK 11.2.6 on 2026-10-19. The
+     a 5x5 nearest-PSD SDP solved with CVXR 1.9.4 + MOSEK 11.2.6 on 2026-12-07. The
      CVXR summary is real psolve(verbose=TRUE) output; MOSEK's native log is real
      Rmosek verbose=10 output (CVXR will stream it inline under verbose in a future
      release --- see new_design/features/TODO.md). To regenerate: flip eval to true,
@@ -123,18 +123,19 @@ the chosen solver is `MOSEK`, and that compile time and solver time are tracked
 separately (@sec-dpp):
 
 ```
-────────────────────────────── CVXR v1.9.3 ──────────────────────────────
+────────────────────────────── CVXR v1.9.4 ──────────────────────────────
 ℹ Problem: 1 variable, 0 constraints (DCP)
+ℹ Your problem is compiled with the CPP canonicalization backend.
 ℹ Compilation: "MOSEK" via CVXR::Dcp2Cone -> CVXR::CvxAttr2Constr ->
                CVXR::ExactCone2Cone -> CVXR::ConeMatrixStuffing ->
                CVXR::Mosek_Solver
-ℹ Compile time: 0.12s
-─────────────────────────── Numerical solver ────────────────────────────
+ℹ Compile time: 0.157s
+──────────────────────────── Numerical solver ───────────────────────────
 ──────────────────────────────── Summary ────────────────────────────────
 ✔ Status: optimal
 ✔ Optimal value: 3.6305
-ℹ Compile time: 0.12s
-ℹ Solver time: 0.024s
+ℹ Compile time: 0.157s
+ℹ Solver time: 0.017s
 ```
 
 MOSEK also keeps its **own** detailed log of the solve --- the problem type, the
